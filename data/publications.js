@@ -19,11 +19,18 @@ window.PUBLICATIONS = [
       background: "dark",
       overlay: "tacgb"
     },
-    badges: [],
+    badges: [
+      {
+        label: "CoRL 26 Workshop Oral",
+        url: "https://robofinemani2026.github.io/program.html",
+        title: "Oral presentation at RoboFineMani @ CoRL 2026"
+      }
+    ],
     links: [
       { label: "Project", url: "https://jeffwli.github.io/tacgb/" },
       { label: "arXiv", url: "https://arxiv.org/abs/2609.34006" },
-      { label: "PDF", url: "https://arxiv.org/pdf/2609.34006" }
+      { label: "PDF", url: "https://arxiv.org/pdf/2609.34006" },
+      { label: "CoRL Poster", url: "assets/media/tacgb-corl2026-poster.jpg", blank: true }
     ],
     bibtex: `@misc{li2026tacgoosebumpstacgbretrofittingnormalonly,
   title={TacGooseBumps (TacGB): Retrofitting Normal-Only Tactile Sensors with Shear Encoding for Learning Contact-Rich Manipulation},

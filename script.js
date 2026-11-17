@@ -75,7 +75,7 @@ function renderPublications() {
         ${renderBadges(pub.badges)}
         <p class="publication-summary">${escapeHtml(pub.summary)}</p>
         <div class="publication-links">
-          ${(pub.links || []).map(link => `<a href="${escapeHtml(link.url)}" ${link.url.startsWith('http') ? 'target="_blank" rel="noreferrer"' : ''}>${escapeHtml(link.label)}</a>`).join('')}
+          ${(pub.links || []).map(link => `<a href="${escapeHtml(link.url)}" ${link.url.startsWith('http') || link.blank ? 'target="_blank" rel="noreferrer"' : ''}>${escapeHtml(link.label)}</a>`).join('')}
           ${pub.bibtex ? `<button class="bibtex-button" type="button" data-publication-index="${index}">BibTeX</button>` : ''}
         </div>
       </div>
