@@ -21,7 +21,7 @@ window.PUBLICATIONS = [
     },
     badges: [
       {
-        label: "CoRL 26 Workshop Oral",
+        label: "CoRL Workshop Oral",
         url: "https://robofinemani2026.github.io/program.html",
         title: "Oral presentation at RoboFineMani @ CoRL 2026"
       }
@@ -95,6 +95,15 @@ window.PUBLICATIONS = [
         label: "Cover Article",
         url: "https://www.sciencedirect.com/science/article/pii/S2352431626000246",
         title: "View the cover article"
+      },
+      {
+        label: "MRS Gold Award",
+        url: "https://www.mrs.org/advancing-careers/award-central/spring-awards/graduate-student-awards/past-recipients",
+        title: "Wenjie Li received the 2026 MRS Graduate Student Gold Award"
+      },
+      {
+        label: "MRS Oral",
+        title: "Oral presentation at the 2026 MRS Fall Meeting"
       }
     ],
     links: [
