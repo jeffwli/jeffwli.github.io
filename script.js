@@ -7,6 +7,10 @@ const copyBibtexButton = document.querySelector('.copy-bibtex');
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+if (new URLSearchParams(window.location.search).get('award-font') === 'sans') {
+  document.querySelector('.portrait-award').classList.add('sans');
+}
+
 function updateHeader() {
   header.classList.toggle('scrolled', window.scrollY > 40);
 }
@@ -57,7 +61,7 @@ function renderBadges(badges = [], publicationIndex) {
   if (!badges.length) return '';
   return `<div class="publication-badges" aria-label="Publication distinctions">${badges.map((badge, badgeIndex) => {
     const tooltipId = `badge-tip-${publicationIndex}-${badgeIndex}`;
-    const content = `<span class="badge-icon" aria-hidden="true">✦</span>${escapeHtml(badge.label)}`;
+    const content = `${badge.url ? '<span class="badge-icon" aria-hidden="true">✦</span>' : ''}${escapeHtml(badge.label)}`;
     const trigger = badge.url
       ? `<a class="publication-badge" href="${escapeHtml(badge.url)}" target="_blank" rel="noreferrer" aria-describedby="${tooltipId}">${content}</a>`
       : `<span class="publication-badge forthcoming" tabindex="0" aria-describedby="${tooltipId}">${content}</span>`;
@@ -67,22 +71,30 @@ function renderBadges(badges = [], publicationIndex) {
 
 function renderPublications() {
   const publications = window.PUBLICATIONS || [];
-  publicationList.innerHTML = publications.map((pub, index) => `
-    <article class="publication-card ${pub.highlighted ? 'highlighted' : ''}">
-      ${renderMedia(pub.media, pub.title)}
-      <div class="publication-body">
-        <div class="publication-meta"><span>${escapeHtml(pub.year)}</span><span>—</span><span>${escapeHtml(pub.venue)}</span></div>
-        <h3 class="publication-title">${escapeHtml(pub.title)}</h3>
-        <p class="publication-authors">${renderAuthors(pub.authors, pub.self)}</p>
-        ${renderBadges(pub.badges, index)}
-        <p class="publication-summary">${escapeHtml(pub.summary)}</p>
-        <div class="publication-links">
-          ${(pub.links || []).map(link => `<a href="${escapeHtml(link.url)}" ${link.url.startsWith('http') || link.blank ? 'target="_blank" rel="noreferrer"' : ''}>${escapeHtml(link.label)}</a>`).join('')}
-          ${pub.bibtex ? `<button class="bibtex-button" type="button" data-publication-index="${index}">BibTeX</button>` : ''}
+  const selected = [];
+  const additional = [];
+  publications.forEach((pub, index) => {
+    const group = pub.highlighted ? selected : additional;
+    group.push(`
+      <article class="publication-card ${pub.highlighted ? 'highlighted' : ''}">
+        ${renderMedia(pub.media, pub.title)}
+        <div class="publication-body">
+          <div class="publication-meta"><span>${escapeHtml(pub.year)}</span><span>—</span><span>${escapeHtml(pub.venue)}</span></div>
+          <h3 class="publication-title">${escapeHtml(pub.title)}</h3>
+          <p class="publication-authors">${renderAuthors(pub.authors, pub.self)}</p>
+          ${renderBadges(pub.badges, index)}
+          <p class="publication-summary">${escapeHtml(pub.summary)}</p>
+          <div class="publication-links">
+            ${(pub.links || []).map(link => `<a href="${escapeHtml(link.url)}" ${link.url.startsWith('http') || link.blank ? 'target="_blank" rel="noreferrer"' : ''}>${escapeHtml(link.label)}</a>`).join('')}
+            ${pub.bibtex ? `<button class="bibtex-button" type="button" data-publication-index="${index}">BibTeX</button>` : ''}
+          </div>
         </div>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `);
+  });
+  publicationList.innerHTML = selected.join('');
+  document.querySelector('#additional-publications').innerHTML = additional.join('');
+  document.querySelector('#publication-archive').hidden = additional.length === 0;
 
   document.querySelectorAll('.publication-media video').forEach(video => {
     const observer = new IntersectionObserver(entries => {

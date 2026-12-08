@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261208-award-fonts" />
+  <script defer src="script.js?v=20261208-selected"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
     <a class="wordmark" href="#intro" aria-label="Back to introduction">WJL</a>
     <nav>
       <a href="#intro">About</a>
+      <a href="#news">News</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
     </nav>
@@ -33,7 +34,16 @@
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content shell">
         <div class="identity-block">
-          <img class="portrait" src="assets/images/profile.jpg" alt="Portrait of Wenjie (Jeff) Li" width="601" height="601" />
+          <div class="portrait-frame">
+            <img class="portrait" src="assets/images/profile.jpg" alt="Portrait of Wenjie (Jeff) Li" width="601" height="601" />
+            <a class="portrait-award" href="https://www.mrs.org/advancing-careers/award-central/spring-awards/graduate-student-awards/past-recipients" target="_blank" rel="noreferrer" aria-label="2026 MRS Graduate Student Gold Award, view award recipients">
+              <svg class="award-medal" width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 9 3 2h4l3 5m-2 2 4-7h3l-5 8"/>
+                <circle cx="8" cy="13" r="5.3"/><circle cx="8" cy="13" r="3.2"/>
+              </svg>
+              <span>MRS Gold Award</span>
+            </a>
+          </div>
           <div class="identity-copy">
             <p class="eyebrow">Robotics · Physical Intelligence</p>
             <h1 id="intro-title"><span>Wenjie</span><span class="nickname">(Jeff)</span><span>Li</span></h1>
@@ -46,34 +56,71 @@
         </div>
 
         <div class="intro-copy">
-          <p>I am a Ph.D. student in the <a href="https://msc.berkeley.edu/" target="_blank" rel="noreferrer">Mechanical Systems Control Lab</a> at UC Berkeley and a member of <a href="https://bair.berkeley.edu/" target="_blank" rel="noreferrer">Berkeley AI Research (BAIR)</a>, advised by <a href="https://me.berkeley.edu/people/masayoshi-tomizuka/" target="_blank" rel="noreferrer">Prof. Masayoshi Tomizuka</a>. My current research focuses on tactile sensing–empowered dexterous manipulation.</p>
+          <p>I am a Ph.D. student in the <a href="https://msc.berkeley.edu/" target="_blank" rel="noreferrer">Mechanical Systems Control Lab</a> at UC Berkeley and a member of <a href="https://bair.berkeley.edu/" target="_blank" rel="noreferrer">Berkeley AI Research (BAIR)</a>, advised by <a href="https://me.berkeley.edu/people/masayoshi-tomizuka/" target="_blank" rel="noreferrer">Prof. Masayoshi Tomizuka</a>. My research spans robot learning, tactile sensing, and dexterous manipulation.</p>
           <p>Previously, I was a visiting undergraduate researcher at <a href="https://www.stanford.edu/" target="_blank" rel="noreferrer">Stanford University</a> through the UGVR program and at <a href="https://www.harvard.edu/" target="_blank" rel="noreferrer">Harvard University</a> through the VURI program. I received my bachelor’s degrees from <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noreferrer">Tsinghua University</a>. During my undergraduate studies, I was fortunate to work with <a href="https://cheme.stanford.edu/people/zhenan-bao" target="_blank" rel="noreferrer">Prof. Zhenan Bao</a>, <a href="https://seas.harvard.edu/person/katia-bertoldi" target="_blank" rel="noreferrer">Prof. Katia Bertoldi</a>, and <a href="https://www.thusoftrobot.com/" target="_blank" rel="noreferrer">Prof. Huichan Zhao</a>.</p>
         </div>
       </div>
-      <a class="scroll-cue" href="#research" aria-label="Scroll to research">Scroll ↓</a>
+      <a class="scroll-cue" href="#news" aria-label="Scroll to news">Scroll ↓</a>
+    </section>
+
+    <section class="news-section shell" id="news" aria-labelledby="news-title">
+      <div class="section-heading">
+        <p class="section-index">01</p>
+        <h2 id="news-title">News</h2>
+      </div>
+      <div>
+        <ul class="news-list">
+          <li class="award-news">
+            <time datetime="2026-12">Dec 2026</time>
+            <p>I received the <a href="https://www.mrs.org/advancing-careers/award-central/spring-awards/graduate-student-awards/past-recipients" target="_blank" rel="noreferrer">Graduate Student Gold Award</a> (0.3%) from the Materials Research Society (MRS).</p>
+          </li>
+          <li>
+            <time datetime="2026-12">Dec 2026</time>
+            <p>I gave an <a href="https://www.youtube.com/watch?v=Ws8bVvj5BtI" target="_blank" rel="noreferrer">oral presentation</a> at the MRS Fall Meeting on <cite>Writing Stiffness with Time: Material Training for Soft Robots</cite>.</p>
+          </li>
+          <li>
+            <time datetime="2026-11">Nov 2026</time>
+            <p>I gave an <a href="assets/media/tacgb-corl2026-poster.jpg" target="_blank" rel="noreferrer" aria-label="Oral presentation, view the CoRL poster">oral presentation</a> at the <a href="https://robofinemani2026.github.io/program.html" target="_blank" rel="noreferrer">Beyond Binary Success</a> workshop at CoRL.</p>
+          </li>
+        </ul>
+        <details class="list-disclosure">
+          <summary><span class="when-closed">See full list</span><span class="when-open">Show less</span></summary>
+          <ul class="news-list">
+            <li>
+              <time datetime="2026-09">Sep 2026</time>
+              <p>We released our <a href="https://jeffwli.github.io/tacgb/" target="_blank" rel="noreferrer">TacGooseBumps (TacGB)</a> preprint on <a href="https://arxiv.org/abs/2609.34006" target="_blank" rel="noreferrer">arXiv</a>.</p>
+            </li>
+            <li>
+              <time datetime="2026-08">Aug 2026</time>
+              <p><a href="https://seas.harvard.edu/news/when-crumples-arent-flaws" target="_blank" rel="noreferrer">Harvard SEAS News</a> featured our <a href="https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/advs.76986" target="_blank" rel="noreferrer">cover article</a> in <a href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202600074" target="_blank" rel="noreferrer"><cite>Advanced Science</cite></a>.</p>
+            </li>
+          </ul>
+        </details>
+      </div>
     </section>
 
     <section class="research-section shell" id="research" aria-labelledby="research-title">
       <div class="section-heading">
-        <p class="section-index">01</p>
+        <p class="section-index">02</p>
         <h2 id="research-title">Research</h2>
       </div>
-      <div class="research-intro">
-        <p class="research-lead">I study how robots can acquire, interpret, and act on physical information through interaction.</p>
-        <p>My research broadly explores <strong>physical intelligence</strong> for dexterous and efficient robot–world interaction. I investigate the mechanics of contact, tactile sensing as an active channel for acquiring interaction information, and learning strategies that incorporate touch into manipulation policies. My current work centers on tactile-enabled dexterous manipulation.</p>
-      </div>
+      <p class="research-lead">I study how robots can acquire, interpret, and act on physical information through interaction.</p>
     </section>
 
     <section class="publications-section shell" id="publications" aria-labelledby="publications-title">
       <div class="section-heading publication-heading">
-        <p class="section-index">02</p>
+        <p class="section-index">03</p>
         <div>
           <h2 id="publications-title">Publications</h2>
-          <p class="section-note"><span class="highlight-mark" aria-hidden="true"></span> Selected works are highlighted.</p>
+          <p class="section-note"><span><span class="highlight-mark" aria-hidden="true"></span>Selected works are highlighted.</span><span><span class="legend-star" aria-hidden="true">✦</span>Starred badges are links.</span></p>
         </div>
       </div>
 
       <div id="publication-list" class="publication-list" aria-live="polite"></div>
+      <details class="list-disclosure" id="publication-archive" hidden>
+        <summary><span class="when-closed">Show full list</span><span class="when-open">Show less</span></summary>
+        <div class="publication-list" id="additional-publications"></div>
+      </details>
       <noscript><p>Please enable JavaScript to view the publication list.</p></noscript>
     </section>
   </main>
