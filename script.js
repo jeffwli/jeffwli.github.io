@@ -53,13 +53,15 @@ function renderAuthors(authors, self) {
     : escapeHtml(name)).join(', ');
 }
 
-function renderBadges(badges = []) {
+function renderBadges(badges = [], publicationIndex) {
   if (!badges.length) return '';
-  return `<div class="publication-badges" aria-label="Publication distinctions">${badges.map(badge => {
+  return `<div class="publication-badges" aria-label="Publication distinctions">${badges.map((badge, badgeIndex) => {
+    const tooltipId = `badge-tip-${publicationIndex}-${badgeIndex}`;
     const content = `<span class="badge-icon" aria-hidden="true">✦</span>${escapeHtml(badge.label)}`;
-    return badge.url
-      ? `<a class="publication-badge" href="${escapeHtml(badge.url)}" target="_blank" rel="noreferrer" title="${escapeHtml(badge.title || badge.label)}">${content}</a>`
-      : `<span class="publication-badge forthcoming" title="${escapeHtml(badge.title || badge.label)}">${content}</span>`;
+    const trigger = badge.url
+      ? `<a class="publication-badge" href="${escapeHtml(badge.url)}" target="_blank" rel="noreferrer" aria-describedby="${tooltipId}">${content}</a>`
+      : `<span class="publication-badge forthcoming" tabindex="0" aria-describedby="${tooltipId}">${content}</span>`;
+    return `<span class="badge-wrap">${trigger}<span class="badge-tooltip" role="tooltip" id="${tooltipId}">${escapeHtml(badge.title || badge.label)}</span></span>`;
   }).join('')}</div>`;
 }
 
@@ -72,7 +74,7 @@ function renderPublications() {
         <div class="publication-meta"><span>${escapeHtml(pub.year)}</span><span>—</span><span>${escapeHtml(pub.venue)}</span></div>
         <h3 class="publication-title">${escapeHtml(pub.title)}</h3>
         <p class="publication-authors">${renderAuthors(pub.authors, pub.self)}</p>
-        ${renderBadges(pub.badges)}
+        ${renderBadges(pub.badges, index)}
         <p class="publication-summary">${escapeHtml(pub.summary)}</p>
         <div class="publication-links">
           ${(pub.links || []).map(link => `<a href="${escapeHtml(link.url)}" ${link.url.startsWith('http') || link.blank ? 'target="_blank" rel="noreferrer"' : ''}>${escapeHtml(link.label)}</a>`).join('')}

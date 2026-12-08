@@ -251,6 +251,27 @@ h2 { margin: 0; color: var(--blue-900); font-family: var(--display); font-size: 
 .publication-authors { margin: 0 0 10px; color: var(--ink-soft); font-size: 11px; line-height: 1.65; }
 .publication-authors .self { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 .publication-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 2px; }
+.badge-wrap { position: relative; display: inline-flex; }
+.badge-tooltip {
+  position: absolute;
+  z-index: 2;
+  bottom: 100%;
+  left: 0;
+  width: max-content;
+  max-width: 15rem;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--blue-900);
+  color: var(--white);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  visibility: hidden;
+}
+.badge-wrap:last-child:not(:first-child) .badge-tooltip { left: auto; right: 0; }
+@media (hover: hover) {
+  .badge-wrap:hover .badge-tooltip { visibility: visible; transition: visibility 0s 60ms; }
+}
+.publication-badge:focus-visible + .badge-tooltip { visibility: visible; transition: none; }
 .publication-badge {
   display: inline-flex;
   align-items: center;
@@ -327,6 +348,10 @@ h2 { margin: 0; color: var(--blue-900); font-family: var(--display); font-size: 
   .research-section, .publications-section { padding: 78px 0; }
   .publication-heading { margin-bottom: 38px; }
   .publication-body { padding: 26px 22px 30px; }
+  .publication-badges { position: relative; }
+  .badge-wrap { position: static; }
+  .badge-wrap .badge-tooltip,
+  .badge-wrap:last-child:not(:first-child) .badge-tooltip { left: 0; right: auto; max-width: min(15rem, 100%); }
   .site-footer { display: block; }
 }
 

@@ -23,7 +23,7 @@ window.PUBLICATIONS = [
       {
         label: "CoRL Workshop Oral",
         url: "https://robofinemani2026.github.io/program.html",
-        title: "Oral presentation at RoboFineMani @ CoRL 2026"
+        title: "Oral presentation at the “Beyond Binary Success” workshop at CoRL 2026"
       }
     ],
     links: [
@@ -94,7 +94,7 @@ window.PUBLICATIONS = [
       {
         label: "Cover Article",
         url: "https://www.sciencedirect.com/science/article/pii/S2352431626000246",
-        title: "View the cover article"
+        title: "View journal cover"
       },
       {
         label: "MRS Gold Award",
@@ -103,7 +103,8 @@ window.PUBLICATIONS = [
       },
       {
         label: "MRS Oral",
-        title: "Oral presentation at the 2026 MRS Fall Meeting"
+        url: "https://youtu.be/Ws8bVvj5BtI",
+        title: "Watch the 2026 MRS Fall Meeting oral presentation on YouTube"
       }
     ],
     links: [
@@ -138,7 +139,7 @@ window.PUBLICATIONS = [
       {
         label: "Cover Article",
         url: "https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/advs.76986",
-        title: "View the journal cover"
+        title: "View journal cover"
       }
     ],
     links: [
